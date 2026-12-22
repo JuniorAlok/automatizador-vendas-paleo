@@ -47,8 +47,8 @@ test("paleo-automacoes: AUTOMAÇÃO contains, 3 origens, botões certos, nasce p
   assert.equal(t.automation.enabled, false);
   assert.match(t.note, /R\$ 499/);
   assert.deepEqual(t.automation.delivery.buttons, [
+    { title: "Garantir setup R$ 499", url: "https://pay.kirvano.com/7774fec5-dd39-4147-80b6-63ec45b369ad" },
     { title: "Ver como funciona", url: "https://junior.paleolitico.com.br/automacoes" },
-    { title: "Falar no WhatsApp", url: "https://wa.me/5582981832403" },
   ]);
   for (const msg of Object.values(t.automation.messages)) assert.ok(!/https?:\/\//.test(msg));
 });

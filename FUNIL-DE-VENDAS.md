@@ -11,23 +11,27 @@ plataforma de automação — roda nas contas do cliente (Vercel + Upstash).
 1. **Descoberta / captação**
    - Conteúdo no @junior.paleo com palavra-chave **AUTOMAÇÃO** (modelo na
      biblioteca do painel, nasce pausado; ativar no post da divulgação).
-   - Entrega na DM com botões: "Ver como funciona" → página de venda e
-     "Falar no WhatsApp". Link só em botão, nunca no meio do texto.
+   - Entrega na DM com botões: "Garantir setup R$ 499" → checkout
+     Kirvano ativo e "Ver como funciona" → página de venda. Link só em
+     botão, nunca no meio do texto.
    - Verificação de seguidor na primeira vez (regra global do produto).
 2. **Página de venda**
    - https://junior.paleolitico.com.br/automacoes (PT/ES/EN), card na home
      e link na bio. Prova honesta: rodando na conta do Junior desde
      2026-12-22, sem clientes/números inventados.
-   - CTA atual: WhatsApp. Checkout só entra quando estiver ativo (abaixo).
-3. **Checkout Kirvano — PENDENTE**
-   - Produto "Automatizador de Vendas Paleo" salvo **Inativo** em
-     2026-12-22, vendedor Junior Paleo, suporte adm.junior.f@gmail.com
-     verificado.
+   - CTA principal: checkout Kirvano ativo (abaixo); WhatsApp segue como
+     canal de dúvida/onboarding.
+3. **Checkout Kirvano — ATIVO** ✅
+   - https://pay.kirvano.com/7774fec5-dd39-4147-80b6-63ec45b369ad
+     (R$ 499, ativo e verificado em 2026-12-22 com o sim de Junior).
+   - Produto "Automatizador de Vendas Paleo", vendedor Junior Paleo,
+     suporte adm.junior.f@gmail.com verificado.
    - Limite de preço da conta Kirvano: R$ 500 por oferta — por isso o
      setup baixou de R$ 699 para **R$ 499** (decisão de Junior em
-     2026-12-22). Criar oferta de R$ 499 e ativar só com o sim final dele.
-   - Enquanto o checkout não ativa, a venda fecha pelo WhatsApp e o
-     pagamento é combinado caso a caso. Não divulgar checkout como aberto.
+     2026-12-22). Subir pra R$ 699 depois exige pedir aumento do limite
+     ao suporte Kirvano.
+   - CTA principal da página /automacoes (PT/ES/EN) e botão do modelo
+     AUTOMAÇÃO apontam pra esse checkout.
 4. **Repositório público, setup é o pago** (decisão de Junior em 2026-12-22)
    - Repo: https://github.com/JuniorAlok/automatizador-vendas-paleo
      (**público** — vitrine e instalação fácil para clientes iniciais e
@@ -59,8 +63,8 @@ plataforma de automação — roda nas contas do cliente (Vercel + Upstash).
 
 - Setup é valor único: não há mensalidade nossa para cancelar. As contas
   (Vercel, Upstash, Meta) são do cliente e ficam com ele.
-- Garantia/reembolso conforme a oferta Kirvano quando ativar (padrão da
-  casa: 7 dias). Reembolso ou chargeback encerra acompanhamento, suporte
+- Garantia/reembolso conforme a oferta Kirvano ativa (padrão da casa:
+  7 dias). Reembolso ou chargeback encerra acompanhamento, suporte
   e atualizações assistidas; o repo é público e o que já foi instalado
   nas contas do cliente é dele, sem trava remota.
 - Atualizações do produto chegam pelo repo público; cliente do setup
@@ -68,8 +72,8 @@ plataforma de automação — roda nas contas do cliente (Vercel + Upstash).
 
 ## Métricas do funil (placar semanal)
 
-- Comentários/respostas com AUTOMAÇÃO → DMs entregues → cliques no botão
-  da página → conversas WhatsApp → vendas → instalações concluídas.
+- Comentários/respostas com AUTOMAÇÃO → DMs entregues → cliques no
+  botão de checkout/página → vendas Kirvano → instalações concluídas.
 - Tempo médio pagamento → acesso liberado → primeira automação no ar.
 - Reembolsos/chargebacks e motivo. Exceções que subiram sem resposta
   automática.
