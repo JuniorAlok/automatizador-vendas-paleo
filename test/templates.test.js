@@ -45,7 +45,7 @@ test("paleo-automacoes: AUTOMAÇÃO contains, 3 origens, botões certos, nasce p
   assert.equal(t.automation.match, "contains");
   assert.deepEqual(t.automation.origins, ["comment", "story_reply", "dm"]);
   assert.equal(t.automation.enabled, false);
-  assert.match(t.note, /R\$ 699/);
+  assert.match(t.note, /R\$ 499/);
   assert.deepEqual(t.automation.delivery.buttons, [
     { title: "Ver como funciona", url: "https://junior.paleolitico.com.br/automacoes" },
     { title: "Falar no WhatsApp", url: "https://wa.me/5582981832403" },

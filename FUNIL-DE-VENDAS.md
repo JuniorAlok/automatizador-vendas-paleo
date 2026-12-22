@@ -3,7 +3,7 @@
 Micro-solução pronta que vive dentro do Muse do cliente: comentário, story
 ou DM com palavra-chave vira DM com botões de link, verificação de seguidor
 na primeira vez, painel visual com posts e toggle por post. Setup único
-**R$ 699** (confirmado por Junior em 2026-12-22), sem mensalidade de
+**R$ 499** (confirmado por Junior em 2026-12-22), sem mensalidade de
 plataforma de automação — roda nas contas do cliente (Vercel + Upstash).
 
 ## Etapas do funil
@@ -20,20 +20,19 @@ plataforma de automação — roda nas contas do cliente (Vercel + Upstash).
      2026-12-22, sem clientes/números inventados.
    - CTA atual: WhatsApp. Checkout só entra quando estiver ativo (abaixo).
 3. **Checkout Kirvano — PENDENTE**
-   - Produto criado em 2026-12-22: "Paleo Automações — Setup ManyChat
-     próprio no seu Muse" (renomear para Automatizador de Vendas Paleo),
-     tipo Serviço, status **Incompleto/Inativo**.
-   - Bloqueio exato: falta "Suporte ao comprador" — nome do vendedor
-     (Junior Paleo, igual aos outros produtos) e **e-mail de suporte do
-     Junior, ainda não informado** (não inventar). Com isso, criar a
-     oferta de R$ 699 e ativar só com o sim final dele.
+   - Produto "Automatizador de Vendas Paleo" salvo **Inativo** em
+     2026-12-22, vendedor Junior Paleo, suporte adm.junior.f@gmail.com
+     verificado.
+   - Limite de preço da conta Kirvano: R$ 500 por oferta — por isso o
+     setup baixou de R$ 699 para **R$ 499** (decisão de Junior em
+     2026-12-22). Criar oferta de R$ 499 e ativar só com o sim final dele.
    - Enquanto o checkout não ativa, a venda fecha pelo WhatsApp e o
      pagamento é combinado caso a caso. Não divulgar checkout como aberto.
 4. **Repositório público, setup é o pago** (decisão de Junior em 2026-12-22)
    - Repo: https://github.com/JuniorAlok/automatizador-vendas-paleo
      (**público** — vitrine e instalação fácil para clientes iniciais e
      Gracie Barra; ninguém trava em convite de acesso).
-   - O que se vende por R$ 699 é o **setup guiado + estratégia +
+   - O que se vende por R$ 499 é o **setup guiado + estratégia +
      acompanhamento**, não o arquivo: qualquer um pode clonar, mas a
      instalação completa (app Meta, webhook, token, teste, primeira
      automação) é o serviço.

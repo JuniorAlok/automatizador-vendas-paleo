@@ -79,7 +79,7 @@ ser login/2FA e conferência de portfólio, não o código.
 
 ## Preço proposto
 
-> **Setup único de lançamento: R$ 699** — *proposto, a confirmar com o
+> **Setup único de lançamento: R$ 499** — *confirmado por Junior em 2026-12-22 (limite Kirvano R$ 500); confirmar com o
 > Junior antes de qualquer checkout.* Não pague por link nenhum que não
 > tenha sido confirmado por ele.
 

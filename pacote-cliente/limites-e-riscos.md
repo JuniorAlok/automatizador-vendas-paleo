@@ -100,5 +100,5 @@ comportamento real da API oficial do Instagram, não letra miúda nossa.
   DM certa para quem usou a palavra-chave, dentro das janelas da Meta.
 - Não substitui atendimento humano: exceção e conversa de verdade são
   suas.
-- Preço de lançamento (R$ 699, setup único) é **proposto** e precisa
+- Preço de lançamento (R$ 499, setup único) foi **confirmado** por Junior em 2026-12-22 e precisa
   ser confirmado com o Junior antes de qualquer checkout.
