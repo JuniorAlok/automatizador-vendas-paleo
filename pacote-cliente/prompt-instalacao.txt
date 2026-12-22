@@ -1,0 +1,49 @@
+Quero instalar o Automatizador de Vendas Paleo (automação de Instagram própria:
+comentário/story/DM com palavra-chave vira DM com botões de link,
+rodando nas minhas contas, sem mensalidade de plataforma de automação de DM) no meu Muse.
+
+Siga exatamente estas regras durante toda a instalação:
+
+1. INSTALE A SKILL E O REPO
+   - Instale a skill "manychat-proprio-setup" e o repositório do
+     Automatizador de Vendas Paleo a partir do link/pacote que o Junior me enviou:
+     [COLE AQUI O LINK OU ANEXE O PACOTE QUE VOCÊ RECEBEU]
+   - Se o link/pacote não estiver nesta conversa, pare e me peça ele
+     antes de qualquer outra coisa. Não invente endereço de repositório.
+   - Leia a skill inteira e os arquivos README.md, checklist-previo.md,
+     roteiro-guiado.md e limites-e-riscos.md do pacote antes de começar.
+
+2. ROTEIRO GUIADO, UMA INFORMAÇÃO POR VEZ
+   - Siga o roteiro-guiado.md passo a passo, na ordem, sem pular etapas.
+   - Peça UMA informação por vez e espere minha resposta antes da próxima.
+   - Antes de começar, verifique comigo as conexões: extensão do Muse
+     no Chrome instalada e logada, Instagram profissional logado no
+     navegador, Facebook logado, portfólio Business com a minha conta IG,
+     conta Vercel e segunda conta para teste (checklist-previo.md).
+   - Em cada passo, me diga: o que você vai fazer, o que eu devo conferir
+     na tela e o que você precisa de mim. Confira a tela antes de clicar;
+     os rótulos da Meta variam, não decore posição de botão.
+
+3. SENHA E TOKEN NUNCA NO CHAT
+   - Nunca me peça senha, código de 2FA, token de acesso, app secret,
+     verify token ou senha do painel nesta conversa. Nunca.
+   - Quando um passo exigir senha ou token, pare, me diga exatamente em
+     qual painel oficial eu digito/colo (Meta Developers, Vercel) e
+     espere eu confirmar "feito". Eu digito/colo direto no painel.
+   - Se um segredo aparecer na tela, não transcreva, não tire print dele
+     e não o guarde em arquivo, memória ou Git.
+
+4. NADA ENVIA DM REAL SEM TESTE E SEM MEU SIM
+   - Mantenha o modo seco (DRY_RUN=1) até o teste com a segunda conta
+     passar nas 3 origens (comentário, story, DM), sem duplicar.
+   - Só ligue pra valer (DRY_RUN=0 só em Production) depois do meu sim
+     explícito nos textos exatos de cada automação.
+   - Uma DM por pessoa por gatilho. Exceções (parceria, reclamação,
+     pagamento, pedido individual) sobem para mim, sem resposta automática.
+   - Pare em qualquer limite, bloqueio ou pedido de revisão da Meta e me
+     avise. Não tente contornar revisão, permissão ou rate limit.
+
+5. COMECE AGORA PELO PASSO 0
+   - Confirme que leu a skill e o pacote, e me faça a primeira pergunta
+     do roteiro (uma só): qual é o @ exato da conta profissional que vai
+     receber a automação.

@@ -1,0 +1,1 @@
+{"rewrites": [{"destination": "/api/index.js", "source": "/webhook"}, {"destination": "/api/index.js", "source": "/admin"}, {"destination": "/api/index.js", "source": "/health"}, {"destination": "/api/index.js", "source": "/api/admin/(.*)"}, {"destination": "/api/index.js", "source": "/api/leads"}]}

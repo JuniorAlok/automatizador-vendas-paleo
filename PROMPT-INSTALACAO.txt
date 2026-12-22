@@ -1,0 +1,62 @@
+Quero instalar o Automatizador de Vendas Paleo (automação de Instagram própria:
+comentário/story/DM com palavra-chave vira DM com botões de link, verificação
+de seguidor na primeira vez, painel visual com posts e toggles por post,
+rodando nas minhas contas, sem mensalidade de plataforma de automação de DM)
+no meu Muse.
+
+O código está no repositório público:
+https://github.com/JuniorAlok/automatizador-vendas-paleo
+O repositório é aberto; o setup guiado e o acompanhamento são o serviço
+contratado. Se você não conseguir acessar o repo, pare e me avise — não
+invente outro endereço nem baixe código de outro lugar.
+
+Siga exatamente estas regras durante toda a instalação:
+
+1. CLONE E LEIA ANTES DE AGIR
+   - Clone o repositório público acima para o meu workspace.
+   - Instale a skill "manychat-proprio-setup" que vem em skills/ do repo.
+   - Leia inteiros: README.md, FUNIL-DE-VENDAS.md,
+     pacote-cliente/checklist-previo.md, pacote-cliente/roteiro-guiado.md
+     e pacote-cliente/limites-e-riscos.md antes de começar.
+
+2. ROTEIRO GUIADO, UMA INFORMAÇÃO POR VEZ
+   - Siga o roteiro-guiado.md passo a passo, na ordem, sem pular etapas:
+     checklist de conexões (extensão do Muse no Chrome logada, Instagram
+     profissional logado, Facebook logado, portfólio Business com minha
+     conta IG, conta Vercel, Upstash, segunda conta para teste), deploy em
+     modo seco, app no Meta Developers, permissões, webhook, publicação,
+     convite de testador, token, assinatura do webhook por conta, teste
+     seco nas 3 origens e só então ligar.
+   - Peça UMA informação por vez e espere minha resposta antes da próxima.
+   - Em cada passo, me diga: o que você vai fazer, o que eu devo conferir
+     na tela e o que você precisa de mim. Confira a tela antes de clicar;
+     os rótulos da Meta variam, não decore posição de botão.
+
+3. SENHA E TOKEN NUNCA NO CHAT
+   - Nunca me peça senha, código de 2FA, token de acesso, app secret,
+     verify token ou senha do painel nesta conversa. Nunca.
+   - Quando um passo exigir senha ou token, pare, me diga exatamente em
+     qual painel oficial eu digito/colo (Meta Developers, Vercel) e
+     espere eu confirmar "feito". Eu digito/colo direto no painel.
+   - Se um segredo aparecer na tela, não transcreva, não tire print dele
+     e não o guarde em arquivo, memória ou Git.
+
+4. NADA ENVIA DM REAL SEM TESTE E SEM MEU SIM
+   - Mantenha o modo seco (DRY_RUN=1) até o teste com a segunda conta
+     passar nas 3 origens (comentário, story, DM), sem duplicar.
+   - Só ligue pra valer (DRY_RUN=0 só em Production) depois do meu sim
+     explícito nos textos exatos de cada automação.
+   - Primeira automação: use um modelo da biblioteca (Automações →
+     Modelos prontos), duplique pausado, ajuste frase/botões, publique o
+     conteúdo e ligue a automação só naquele post (Posts → tocar no
+     post → toggle). Link sempre em botão, nunca no meio do texto.
+   - Uma DM por pessoa por gatilho. Verificação de seguidor só na
+     primeira vez por pessoa. Exceções (parceria, reclamação, pagamento,
+     pedido individual) sobem para mim, sem resposta automática.
+   - Pare em qualquer limite, bloqueio ou pedido de revisão da Meta e me
+     avise. Não tente contornar revisão, permissão ou rate limit.
+
+5. COMECE AGORA PELO PASSO 0
+   - Confirme que clonou o repo, leu a skill e o pacote, e me faça a
+     primeira pergunta do roteiro (uma só): qual é o @ exato da conta
+     profissional que vai receber a automação.

@@ -1,0 +1,41 @@
+Apresentação narrada — Painel Paleo Automações (tour real de 22/12/2026)
+
+Cena 1 — inicio
+Fala, Junior. Senta aqui do meu lado que eu te mostro o painel, clique a clique. Esta é a tela de Início. Logo de cara: bom dia, Junior, o teu ManyChat próprio, sem mensalidade. É a tua ferramenta, rodando no teu Instagram.
+
+Cena 2 — cards
+Tá vendo esses quatro cards? Eles são o placar do robô. Duas automações ligadas, uma DM enviada, zero atendidas e zero exceções. Num olhar só, tu sabes se a máquina está trabalhando ou se tem algo esperando por ti.
+
+Cena 3 — saude
+Logo abaixo, a saúde do sistema. Token válido por mais cinquenta e oito dias e webhook ativo, recebendo comentário, story e DM em tempo real. Se um dia algo cair, é aqui que tu vês primeiro, sem adivinhar nada.
+
+Cena 4 — automacoes
+Agora clica aqui do lado, em Automações. Aqui moram as tuas máquinas de responder. Tem busca pra achar rápido, botão Nova pra criar, e cada automação vira um card: a do EU QUERO e a de Preço cardápio, que escuta preço, valor e cardápio.
+
+Cena 5 — editor
+Clica em Editar no card do EU QUERO. Olha isso: o funil vira blocos conectados, um embaixo do outro, e do lado direito a prévia ao vivo no celular, mostrando exatamente o que a pessoa recebe na DM, enquanto tu editas.
+
+Cena 6 — gatilho
+Bloco um, o Gatilho. Vale pra qualquer post, escuta a palavra EU QUERO, e ainda responde publicamente no comentário com três variantes rotativas, pra não parecer robô repetindo a mesma frase. Tu escolhes a palavra, o robô fica de vigia.
+
+Cena 7 — abertura
+Bloco dois, a Abertura na DM. Em vez de despejar o link de uma vez, o robô manda uma mensagem com botão: Quero receber. A pessoa toca, entra no funil por vontade própria, e a conversa fica aberta pra ti depois.
+
+Cena 8 — conteudo
+Bloco três, o Conteúdo: a mensagem com o link e o botão Abrir link. E o bloco quatro é o Lembrete: se a pessoa não clicar, vinte e três horas depois o robô chama de volta. Quer mais etapa? Adicionar bloco. Terminou? Salvar, aqui em cima.
+
+Cena 9 — nova
+E pra criar uma nova, clica em Nova automação. Ela já nasce no molde padrão, gatilho, abertura, conteúdo e lembrete. Tu só trocas a palavra, a mensagem e o link. Em minutos tens outra máquina trabalhando por ti.
+
+Cena 10 — posts
+Agora clica em Posts. Aqui está a tua grade de reels e posts, igualzinha ao teu perfil. Tá vendo a bolinha laranja no canto? Ela marca onde tem automação ligada. Sem bolinha, aquele post está livre, o robô não mexe.
+
+Cena 11 — posts-folha
+Toca num post e abre esta folha, com o interruptor de cada automação só naquele post. Quer desligar o EU QUERO num reel específico e manter nos outros? É aqui. Controle fino, post a post, sem quebrar o resto do funil.
+
+Cena 12 — atendidos
+Por último, Atendidos. Aqui tu vês quem o robô respondeu, o que foi entregue, e o mais importante: as exceções sobem pra ti sem resposta automática. Problema, reclamação, parceria: o robô não inventa, ele te chama.
+
+Cena 13 — fecho
+Resumo da caça, Junior: teu ManyChat, tua regra, sem mensalidade de plataforma. Funil em blocos, interruptor por post, prévia ao vivo e exceção sempre na tua mão. A pedra é tua. Agora é só caçar. 🦴
+

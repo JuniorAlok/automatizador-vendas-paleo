@@ -1,0 +1,1 @@
+{"description":"Micro-solução replicável: comentário/story/DM com palavra-chave vira DM pela API oficial do Instagram (webhooks + private replies).","engines":{"node":">=20"},"name":"manychat-proprio","private":true,"scripts":{"dev":"node --watch server.js","simulate":"node scripts/simulate.js","start":"node server.js","test":"node --test"},"type":"module","version":"0.1.0"}

@@ -1,0 +1,147 @@
+{
+  "account": {
+    "username": "junior.paleo",
+    "igUserId": "${IG_USER_ID}"
+  },
+  "rateLimit": {
+    "maxSendsPerHour": 180
+  },
+  "exceptionKeywords": [
+    "não abre",
+    "nao abre",
+    "link expirado",
+    "erro na instalação",
+    "erro na instalacao",
+    "conta bloqueada",
+    "parceria",
+    "reclamação",
+    "reclamacao",
+    "falar com junior",
+    "pagamento"
+  ],
+  "automations": [
+    {
+      "id": "eu-quero",
+      "name": "EU QUERO → Paleolítico grátis",
+      "enabled": true,
+      "keyword": "EU QUERO",
+      "match": "contains",
+      "origins": [
+        "comment",
+        "dm",
+        "story_reply",
+        "story_mention"
+      ],
+      "oncePerPerson": true,
+      "requireFollow": true,
+      "messages": {
+        "comment": "Fala! 🦴 Tu comentaste EU QUERO, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto\n   de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse?\n   A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição\n   com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
+        "dm": "Fala! 🦴 Tu mandaste EU QUERO, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto\n   de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse?\n   A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição\n   com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
+        "story_reply": "Fala! 🦴 Tu respondeste EU QUERO no story, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse? A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
+        "story_mention": "Fala! 🦴 Tu respondeste EU QUERO no story, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse? A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊"
+      },
+      "gate": {
+        "openingMessage": "Fala! 🦴 Tocaste no botão e eu libero o link aqui mesmo.",
+        "buttonTitle": "Quero o link",
+        "followPrompt": "Quase lá 🦴 Segue o perfil e toca em Já segui que eu confiro e libero.",
+        "alreadyFollowedButton": "Já segui",
+        "maxGateAttempts": 3
+      }
+    },
+    {
+      "id": "instalei",
+      "name": "INSTALEI → Paleolítico Plus",
+      "enabled": true,
+      "keyword": "INSTALEI",
+      "match": "exact",
+      "origins": [
+        "dm",
+        "story_reply"
+      ],
+      "oncePerPerson": true,
+      "requireFollow": true,
+      "messages": {
+        "dm": "Boa, instalou! 🦴 Agora o sistema é teu: registra a primeira refeição\ncom foto e marca a última do dia que o relógio do jejum começa sozinho.\n\nQuando quiseres ir além da base grátis, o Paleolítico Plus é\nR$ 29/mês (R$ 29,99 no total com a taxa do checkout): relatório semanal\ncom leitura dos teus números, ajuste de metas por fase, biblioteca de\nrefeições, jejum de 24h guiado, comparador de evolução, gerador de\nreceitas com o que tens em casa, livros de receitas prontos, sobremesas\nsem açúcar e estudo semanal sempre com fonte.\n\n👉 Detalhes: https://plus.paleolitico.com.br\n👉 Assinar: https://pay.kirvano.com/ee166f01-1658-4d74-bfdb-6e31cb878423\n\nPix Automático ou cartão, garantia de 7 dias, cancela quando quiseres\ne o acesso fica até o fim do ciclo pago. Teus dados e a base grátis\ncontinuam teus de qualquer forma. Sem pressa nenhuma. 👊",
+        "story_reply": "Boa, instalou! 🦴 Agora o sistema é teu: registra a primeira refeição\ncom foto e marca a última do dia que o relógio do jejum começa sozinho.\n\nQuando quiseres ir além da base grátis, o Paleolítico Plus é\nR$ 29/mês (R$ 29,99 no total com a taxa do checkout): relatório semanal\ncom leitura dos teus números, ajuste de metas por fase, biblioteca de\nrefeições, jejum de 24h guiado, comparador de evolução, gerador de\nreceitas com o que tens em casa, livros de receitas prontos, sobremesas\nsem açúcar e estudo semanal sempre com fonte.\n\n👉 Detalhes: https://plus.paleolitico.com.br\n👉 Assinar: https://pay.kirvano.com/ee166f01-1658-4d74-bfdb-6e31cb878423\n\nPix Automático ou cartão, garantia de 7 dias, cancela quando quiseres\ne o acesso fica até o fim do ciclo pago. Teus dados e a base grátis\ncontinuam teus de qualquer forma. Sem pressa nenhuma. 👊"
+      }
+    },
+    {
+      "id": "exemplo-follow-gate",
+      "name": "EXEMPLO (desligado) LINK com checagem de seguidor",
+      "enabled": false,
+      "keyword": "LINK",
+      "match": "contains",
+      "origins": [
+        "comment",
+        "dm",
+        "story_reply"
+      ],
+      "oncePerPerson": true,
+      "requireFollow": true,
+      "messages": {
+        "comment": "https://example.com/seu-link",
+        "dm": "https://example.com/seu-link",
+        "story_reply": "https://example.com/seu-link"
+      },
+      "gate": {
+        "openingMessage": "Fala! 🦴 Toca no botão abaixo que eu confiro se já segues o perfil e libero o link.",
+        "buttonTitle": "Quero o link",
+        "followPrompt": "Ainda não apareceu aqui 🦴 Segue o perfil, espera uns segundos e toca em Já segui.",
+        "alreadyFollowedButton": "Já segui",
+        "maxGateAttempts": 3
+      },
+      "delivery": {
+        "buttons": [
+          {
+            "title": "Abrir link",
+            "url": "https://example.com/seu-link"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prompt-mini-eu",
+      "name": "PROMPT → Mini-eu 3D no Muse",
+      "enabled": true,
+      "keyword": "PROMPT",
+      "match": "contains",
+      "origins": [
+        "comment",
+        "story_reply",
+        "dm"
+      ],
+      "oncePerPerson": true,
+      "requireFollow": true,
+      "messages": {
+        "comment": "Fala! 🦴 Tu comentaste PROMPT, então bora fazer teu Mini-eu 3D no Muse.\n\nToca em “Passo a passo+prompt”: lá está a página com o prompt pronto pra copiar. Abre teu Muse, anexa uma foto boa tua (rosto visível, corpo inteiro) e cola o prompt junto da foto. Depois é só pedir ajustes — story 9:16, palavra 3D na base, o que quiseres. 👊",
+        "story_reply": "Fala! 🦴 Vi teu PROMPT neste story do Mini-eu 3D — bora fazer o teu no Muse.\n\n1) Toca em “Passo a passo+prompt” e copia o prompt pronto da página.\n2) Abre teu Muse e anexa uma foto boa tua (rosto visível, corpo inteiro).\n3) Cola o prompt junto da foto e envia.\n\nDepois pede ajustes — story 9:16, palavra 3D na base, o que quiseres. 👊",
+        "dm": "Fala! 🦴 Tu mandaste PROMPT, então bora fazer teu Mini-eu 3D no Muse.\n\nToca em “Passo a passo+prompt”: lá está a página com o prompt pronto pra copiar. Abre teu Muse, anexa uma foto boa tua (rosto visível, corpo inteiro) e cola o prompt junto da foto. Depois é só pedir ajustes — story 9:16, palavra 3D na base, o que quiseres. 👊"
+      },
+      "publicReplies": [
+        "Te mandei na DM 🦴 Confere lá!",
+        "Pronto! Olha tua DM 👀",
+        "Mandei 🦴 Tá na tua DM."
+      ],
+      "delivery": {
+        "buttons": [
+          {
+            "title": "Passo a passo+prompt",
+            "url": "https://junior.paleolitico.com.br/prompt-mini-eu?utm_source=instagram&utm_medium=dm&utm_campaign=prompt-mini-eu&utm_content=story-4058037331348203867"
+          },
+          {
+            "title": "Paleolítico grátis",
+            "url": "https://gratis.paleolitico.com.br"
+          }
+        ]
+      },
+      "seedRevision": 2,
+      "scope": {
+        "mode": "selected",
+        "mediaIds": [
+          "4058037331348203867"
+        ]
+      }
+    }
+  ],
+  "_notas": "Textos EU QUERO (comentário/story) e INSTALEI aprovados por Junior em 20-21/12/2026, copiados sem alteração. Variante DM 'Tu mandaste EU QUERO' é adaptação da aprovada: pede aprovação antes de ir ao ar. Exemplo follower gate desligado. Regra 22/12: verificação de seguidor em todas as automações (primeira vez por pessoa); só desliga com followGateOptOut=true pelo painel."
+}
