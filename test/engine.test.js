@@ -38,6 +38,10 @@ test("matching: caixa/acento/pontuação casam, palavra colada não", () => {
   assert.equal(keywordMatches("EUQUERO", a), false);
   assert.equal(keywordMatches("INSTALEI", { keyword: "INSTALEI", match: "exact" }), true);
   assert.equal(keywordMatches("instalei ontem", { keyword: "INSTALEI", match: "exact" }), false);
+  // Variantes de digitação aprovadas do PROMPT (caso real "Piompt" 22/12).
+  const prompt = { keyword: "PROMPT", match: "contains" };
+  for (const v of ["PROMPT", "Piompt", "promt", "PRONT!"]) assert.equal(keywordMatches(v, prompt), true, v);
+  assert.equal(keywordMatches("pronto", prompt), false);
 });
 
 test("parser: comentário, story reply, DM, postback e eco ignorado", () => {

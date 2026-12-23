@@ -104,6 +104,7 @@
       "name": "PROMPT → Mini-eu 3D no Muse",
       "enabled": true,
       "keyword": "PROMPT",
+      "aliases": ["PIOMPT", "PROMT", "PRONT"],
       "match": "contains",
       "origins": [
         "comment",
