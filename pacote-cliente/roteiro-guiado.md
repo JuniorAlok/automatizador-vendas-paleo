@@ -28,6 +28,25 @@ a skill aqui: leia-a inteira antes do Passo 0.
 
 ---
 
+## Passo -1 — GitHub: verificar, criar junto se precisar
+
+- Repo do Automatizador é **público**: clone/download **sem conta**.
+  Nunca trave a instalação exigindo GitHub.
+- Pergunte uma coisa só: "Você já tem conta no GitHub?" Se sim,
+  confirme o nome de usuário e se o conector GitHub do Muse está
+  conectado (fluxo oficial de autorização; nunca token no chat).
+- Se não tiver/não souber: explique em 2 frases simples e guie a
+  criação junto, um passo por vez (github.com/signup → e-mail/senha/
+  código digitados **pelo cliente direto no GitHub** → usuário simples
+  → confirmar e-mail → 2FA recomendado → conectar ao Muse pelo fluxo
+  oficial). **⏸ PARE** em senha/código: cliente digita, você não vê,
+  não pede, não guarda.
+- Registre só o nome de usuário: é ele que recebe convite de produtos
+  privados comprados (liberação manual hoje, até 1 dia útil;
+  automática em construção, não prometer). Se ele não quiser criar
+  agora, siga com o repo público e registre a pendência (fork/deploy
+  automático e produtos privados aguardam a conta).
+
 ## Passo 0 — Verificar conexões antes de começar
 
 Não toque em nenhuma tela de configuração antes disto.

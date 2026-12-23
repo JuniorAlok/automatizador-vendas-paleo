@@ -66,7 +66,13 @@ Rodando de verdade na conta **@junior.paleo desde 22/12/2026**:
 
 ## Como funciona a instalação
 
-1. Você confere o `checklist-previo.md` (contas e acessos).
+1. Você confere o `checklist-previo.md` (contas e acessos). GitHub:
+   o repositório do Automatizador é público e baixa **sem conta**;
+   conta gratuita só é necessária para sua cópia/deploy automático e
+   para produtos privados (ex.: Plus), e o seu Muse cria/conecta
+   junto com você se você ainda não tiver — senha nunca no chat.
+   Liberação de produto privado hoje é manual (até 1 dia útil);
+   automática em construção, ainda não ativa.
 2. Você cola o `prompt-instalacao.txt` no **seu** Muse.
 3. O seu Muse segue o `roteiro-guiado.md`, pedindo **uma informação por
    vez** e parando nos pontos em que **você** digita senha ou cola token

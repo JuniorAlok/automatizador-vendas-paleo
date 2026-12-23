@@ -8,6 +8,26 @@ uma sessão guiada só.
 > nos painéis oficiais** (Meta, Vercel). Nunca no chat, nunca para o
 > Junior, nunca para o Muse.
 
+## GitHub (não trave aqui)
+
+- [ ] **Você NÃO precisa de conta no GitHub para baixar o
+      Automatizador**: o repositório é público
+      (github.com/JuniorAlok/automatizador-vendas-paleo) e o seu Muse
+      clona sem conta.
+- [ ] **Conta GitHub gratuita (recomendada, criada junto com o seu
+      Muse na sessão se você ainda não tiver)**: serve para guardar a
+      sua cópia do código, conectar a Vercel (atualização automática) e
+      receber produtos **privados** comprados (ex.: Paleolítico Plus),
+      liberados para o seu nome de usuário GitHub. Sem conta, produto
+      privado não tem para quem liberar.
+- [ ] Se já tiver conta, tenha em mãos só o **nome de usuário** (nunca
+      senha/token). Criação e login acontecem direto em github.com,
+      digitados por você; conexão com o Muse pelo fluxo oficial de
+      autorização, sem colar token no chat.
+- [ ] Liberação de produto privado hoje é **manual** (convite após a
+      compra, até 1 dia útil). A liberação automática está em
+      construção e ainda não está ativa.
+
 ## Navegador e Muse
 
 - [ ] **Extensão do Muse no Chrome instalada e logada** no navegador

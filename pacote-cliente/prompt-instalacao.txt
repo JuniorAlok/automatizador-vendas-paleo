@@ -4,12 +4,52 @@ rodando nas minhas contas, sem mensalidade de plataforma de automação de DM) n
 
 Siga exatamente estas regras durante toda a instalação:
 
+0. ANTES DE TUDO — GITHUB SEM MEDO (orientação prévia)
+   - Este repositório do Automatizador é PÚBLICO: baixar/clonar NÃO
+     exige conta no GitHub. Se você (Muse do cliente) consegue clonar,
+     clone direto e não trave a instalação pedindo conta.
+   - Conta no GitHub só é necessária para: (a) guardar a cópia/fork do
+     cliente e conectar a Vercel ao repositório dele (deploy automático
+     a cada atualização), e (b) produtos PRIVADOS do ecossistema Paleo
+     (ex.: Paleolítico Plus), onde o acesso é liberado para o usuário
+     GitHub do cliente após a compra.
+   - Verifique primeiro, sem perguntar senha: o cliente já tem conta
+     GitHub? O conector GitHub do Muse dele está conectado? Se sim,
+     confirme o nome de usuário (só o usuário, nunca senha/token) e
+     siga. Se não tiver conta ou não souber o que é GitHub, explique em
+     2 frases simples ("é a gaveta onde o código mora; a conta é sua,
+     gratuita, e é por ela que você recebe atualizações e produtos
+     pagos") e guie a criação JUNTO com ele, um passo por vez:
+     1) abrir github.com/signup no navegador dele;
+     2) ele digita e-mail, senha e código de verificação DIRETO na
+        página do GitHub — você nunca pede, vê ou guarda senha/código;
+     3) escolher nome de usuário simples (nome da empresa/conta IG);
+     4) confirmar o e-mail pelo link que o GitHub enviar;
+     5) ativar verificação em duas etapas se ele quiser (recomendado);
+     6) conectar o GitHub ao Muse dele pelo fluxo oficial de conexão
+        (login/autorização na página do GitHub), nunca colando token
+        no chat. Se o fluxo pedir token, pare e oriente a usar a
+        conexão oficial; token pessoal só se indispensável, criado e
+        colado pelo cliente direto no cofre/painel indicado, nunca aqui.
+   - Depois de criar/conectar, registre só o nome de usuário GitHub e
+     me confirme. É esse usuário que recebe convite/acesso aos produtos
+     privados comprados; sem ele, produto privado não tem para quem
+     liberar.
+   - Liberação de acesso hoje é manual (convite ao repositório privado
+     após confirmação da compra, até 1 dia útil). Mecanismo automático
+     (compra aprovada → convite automático ao usuário GitHub informado
+     no checkout) está em construção e ainda NÃO está ativo: não
+     prometa liberação instantânea nem automática até ser confirmado.
+   - Se o cliente não quiser criar conta agora: instale o Automatizador
+     mesmo assim a partir do repo público (download/clone sem conta) e
+     deixe registrado que fork/deploy automático e produtos privados
+     ficam pendentes até ele criar a conta.
+
 1. INSTALE A SKILL E O REPO
-   - Instale a skill "manychat-proprio-setup" e o repositório do
-     Automatizador de Vendas Paleo a partir do link/pacote que o Junior me enviou:
-     [COLE AQUI O LINK OU ANEXE O PACOTE QUE VOCÊ RECEBEU]
-   - Se o link/pacote não estiver nesta conversa, pare e me peça ele
-     antes de qualquer outra coisa. Não invente endereço de repositório.
+   - Repositório público oficial:
+     https://github.com/JuniorAlok/automatizador-vendas-paleo
+     Clone dele e instale a skill "manychat-proprio-setup" que vem em
+     skills/ do repo. Não baixe código de outro endereço.
    - Leia a skill inteira e os arquivos README.md, checklist-previo.md,
      roteiro-guiado.md e limites-e-riscos.md do pacote antes de começar.
 
