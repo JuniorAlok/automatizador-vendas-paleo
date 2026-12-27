@@ -1,7 +1,9 @@
 # Automatizador de Vendas Paleo 🦴
 
+**Uma palavra, um link, sem mensalidade de plataforma — e o custo real declarado.**
 Micro-solução replicável: **comentário, resposta de story ou DM com palavra-chave
-vira DM automática** pela API oficial do Instagram — sem taxa de plataforma,
+vira DM automática** pela API oficial do Instagram, com **entrega sem pedágio de
+follow** (convite suave depois da entrega + link da bio como caminho alternativo) — sem taxa de plataforma,
 rodando na infraestrutura de quem instala (Vercel + Upstash Redis ou
 Supabase, planos grátis para começar). Uma instalação por conta de Instagram.
 
@@ -12,6 +14,14 @@ Nasceu do funil EU QUERO do @junior.paleo (antes varredura manual a cada
 > @junior.paleo (2026-12-22). **Antes de ligar pra valer**: plugar banco
 > persistente (Upstash ou Supabase) — sem ele o registro de quem já
 > recebeu se perde entre invocações serverless e a DM pode duplicar.
+
+## Custo e manutenção (honesto)
+Código público e gratuito para quem quer montar sozinho. Rodar exige contas
+próprias (Vercel + Upstash/Supabase, planos grátis para começar), app na Meta
+e manutenção própria (token, webhook, limites). Quem não quer montar sozinho
+pode contratar o setup guiado — o preço paga a instalação acompanhada, não
+uma mensalidade de plataforma. Instalação guiada: `PROMPT-INSTALACAO.txt`
+(Passo 0 “GitHub sem medo”: repo público instala sem conta GitHub).
 
 ## O que faz
 
@@ -39,15 +49,14 @@ Nasceu do funil EU QUERO do @junior.paleo (antes varredura manual a cada
   aguardando ativação ou em preparação quando o produto ainda não abriu.
   Resposta pública rotativa curta ao comentário (best-effort, nunca
   derruba a DM).
-- **Convite suave de seguidor em TODAS as automações** (regra do dono):
-  abertura com botão → toque → checagem `is_user_follow_business` → quem já
-  segue recebe direto; quem não segue é pedido pra seguir (Já sigo/Vou
-  seguir, tentativas limitadas; desconhecido vira exceção, nunca libera no
-  escuro). **Checagem só na primeira vez por pessoa**: seguidor confirmado
-  grava registro persistente (`follower-verified:{person}`) e pula o gate
-  em todas as próximas automações. Desligar é por automação, no painel
-  (interruptor "Convite de seguidor (suave)", grava
-  `followGateOptOut=true`); `requireFollow=false` antigo não desliga.
+- **Convite suave de seguidor (gate suave desde 26/12/2026)**: a entrega
+  **nunca** fica retida por follow. A checagem `is_user_follow_business` só
+  personaliza: quem já segue recebe sem convite; quem não segue (ou checagem
+  desconhecida) recebe igual, com convite suave no fim da entrega e o link
+  da bio como caminho alternativo. Sem “Já sigo/Vou seguir” como bloqueio,
+  sem tentativas como pedágio, sem exceção bloqueando entrega. Desligar o
+  convite é por automação, no painel (interruptor "Convite de seguidor
+  (suave)", grava `followGateOptOut=true`).
 - Exceções (link quebrado, parceria, reclamação, pagamento…) **sobem sem
   resposta automática**, registradas para revisão humana.
 - Rate limit próprio (default 180 envios/hora), logs sem texto das pessoas.
@@ -56,8 +65,7 @@ Nasceu do funil EU QUERO do @junior.paleo (antes varredura manual a cada
   sidebar no desktop / barra inferior no celular (Início, Automações, Nova,
   Posts, Atendidos); Início com cards de estatísticas e atalhos; automações
   em cards com busca, toggle grande, editar/duplicar/excluir (com confirmação);
-  construtor de fluxo em nós conectados (gatilho → abertura com botão →
-  convite suave de seguidor Já sigo/Vou seguir → entrega) com prévia de conversa
+  construtor de fluxo em nós conectados (gatilho → entrega → convite suave de seguidor) com prévia de conversa
   estilo DM ao lado; grade de posts/reels/stories com badge de automações
   ativas e folha de toggles **por post específico**; atendidos e exceções.
   Config dinâmica persiste no Upstash (seed do arquivo na 1ª leitura), sem
@@ -190,8 +198,8 @@ Sem `IG_ACCESS_TOKEN` o cliente roda em **dry-run**: nenhum envio real.
 - Private reply: **uma** mensagem por comentário — o texto precisa estar
   completo (link + instrução + próximo passo). Continuação só após a pessoa
   responder, em 24h. Sem DM fria, sem lembrete fora da janela.
-- Follower check só após a pessoa mandar DM ou tocar num botão; comentário
-  sozinho não habilita. Follow novo pode demorar segundos para refletir.
+- Convite de seguidor é suave e pós-entrega: seguir nunca é condição para
+  receber. A checagem só personaliza quem vê o convite.
 - Atender **contas de clientes** no mesmo app exige Advanced Access, App
   Review e verificação de negócio na Meta. O modelo replicável por cliente
   (cada um com sua instalação/app) evita a revisão, mas multiplica setup.
