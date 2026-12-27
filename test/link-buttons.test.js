@@ -120,23 +120,21 @@ test("texto longo em comentário: private reply único texto+links", async () =>
   assert.match(instagram.sentLog[0].payload.message.text, /https:\/\/gratis\.paleolitico\.com\.br/);
 });
 
-test("gate + botões: só entrega depois de seguir; oncePerPerson respeitado", async () => {
+test("convite suave + botões: entrega sem seguir; oncePerPerson respeitado", async () => {
   const auto = baseAutomation({ requireFollow: true });
   const { engine, instagram } = await boot([auto]);
   instagram.mockFollower = false;
   const r1 = await engine.processEvent({ id: "e1", origin: "dm", personId: "p1", text: "LINK" });
-  assert.equal(r1.action, "gate_prompt");
-  instagram.mockFollower = true;
-  const r2 = await engine.processEvent({ id: "e2", origin: "postback", personId: "p1", payload: "FOLLOW_CHECK:link-test", text: "Já sigo" });
-  assert.equal(r2.action, "sent");
-  assert.equal(r2.deliveryMode, "buttons");
+  assert.equal(r1.action, "sent");
+  assert.equal(r1.deliveryMode, "buttons");
+  assert.match(instagram.sentLog.at(-1).payload.message.attachment.payload.text, /link da bio/);
   const r3 = await engine.processEvent({ id: "e3", origin: "dm", personId: "p1", text: "LINK" });
   assert.equal(r3.action, "already_attended");
 });
 
 test("sem botões: entrega texto puro como antes (EU QUERO/Preço intactos)", async () => {
   const auto = normalizeAutomation({
-    id: "eu-quero", keyword: "EU QUERO", origins: ["dm"],
+    id: "eu-quero", keyword: "EU QUERO", origins: ["dm"], flow: { enabled: false },
     messages: { dm: "link https://gratis.paleolitico.com.br" },
   });
   const { engine, instagram } = await boot([auto]);

@@ -84,7 +84,7 @@ uma sessão guiada só.
       têm textos próprios; mensagem completa numa DM só (link/instrução
       + próximo passo), até 1.000 caracteres. Botões de link: até 3,
       título até 20 caracteres, URL https.
-- [ ] Decisão sobre **gate de seguidor** (só liberar após seguir):
+- [ ] Decisão sobre **convite suave de seguidor** (só liberar após seguir):
       padrão desligado; ligue só se for estratégia consciente.
 
 ## Teste

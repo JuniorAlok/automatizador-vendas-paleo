@@ -47,7 +47,7 @@ Pergunte e registre (sem segredos):
   "comentaste", o de story diz "respondeste no story", o de DM diz
   "mandaste". Texto completo numa mensagem só (link + instrução + próximo
   passo), até 1.000 caracteres.
-- **Verificação de seguidor:** regra global — toda automação começa pelo gate (botão → checagem `is_user_follow_business`); já segue libera direto, não segue pede pra seguir (Já sigo/Vou seguir). Checagem só na primeira vez por pessoa (registro `follower-verified:{person}`); desligar é por automação no painel (`followGateOptOut=true`).
+- **Convite suave de seguidor:** regra global — toda automação começa pelo gate (botão → checagem `is_user_follow_business`); já segue libera direto, não segue pede pra seguir (Já sigo/Vou seguir). Checagem só na primeira vez por pessoa (registro `follower-verified:{person}`); desligar é por automação no painel (`followGateOptOut=true`).
   Default: desligado, salvo pedido explícito.
 - **Conta**: @ exato, profissional (Business/Creator) e pública? Acesso a
   mensagens permitido nas configurações do Instagram?
@@ -338,7 +338,7 @@ tela, não decore posição.
    (ex.: `INSTALEI`): recebe a oferta uma vez.
 5. Teste uma exceção (ex.: "quero parceria"): nenhuma resposta automática,
    registro de exceção visível para o dono.
-6. Verificação de seguidor (regra global, primeira vez por pessoa): sem seguir → pede follow; seguindo →
+6. Convite suave de seguidor (regra global, primeira vez por pessoa): sem seguir → pede follow; seguindo →
    libera. Follow novo pode demorar segundos para refletir.
 7. Só com tudo verde o dono divulga o CTA ("comenta EU QUERO"). Proof/CTA
    só vale com o bot realmente no ar e testado.
@@ -402,7 +402,7 @@ tela, não decore posição.
   excluir com confirmação.
 - **Construtor de fluxo**: nós conectados por linha — 1 gatilho
   (palavra-chave, contém/exata, origens, todos os posts ou selecionados),
-  2 abertura com botão + interruptor de verificação de seguidor,
+  2 abertura com botão + interruptor de convite suave de seguidor,
   3 verificação (mensagem e botões **Já sigo** / **Vou seguir**, rechecagem
   via `is_user_follow_business` com tentativas limitadas), 4 entrega
   (mensagem, **botões de link até 3** — adicionar/remover no construtor,

@@ -52,7 +52,7 @@ a skill aqui: leia-a inteira antes do Passo 0.
 Não toque em nenhuma tela de configuração antes disto.
 
 - **Pedir (uma por vez):** @ exato da conta profissional; palavra-chave
-  e textos aprovados por origem (comentário/story/DM); gate de seguidor
+  e textos aprovados por origem (comentário/story/DM); convite suave de seguidor
   sim/não; segunda conta de teste disponível sim/não.
 - **Conferir com o cliente:** extensão do Muse no Chrome instalada,
   logada e com a aba autorizada; Instagram profissional (Business/

@@ -85,7 +85,7 @@ test("login cookie + media API com stories falhando sem quebrar", async () => {
   server.closeAllConnections(); server.close();
 });
 
-test("gate com botões Já sigo/Vou seguir e FOLLOW_LATER", async () => {
+test("convite suave: não-seguidor entra no fluxo e recebe com convite", async () => {
   const { engine, instagram, dynamicConfig, server } = await boot();
   await dynamicConfig.updateAutomation("eu-quero", {
     ...(await dynamicConfig.listAutomations()).find((a) => a.id === "eu-quero"),
@@ -93,14 +93,11 @@ test("gate com botões Já sigo/Vou seguir e FOLLOW_LATER", async () => {
   });
   instagram.mockFollower = false;
   const r1 = await engine.processEvent({ id: "e1", origin: "dm", personId: "p1", text: "EU QUERO" });
-  assert.equal(r1.action, "gate_prompt");
-  const buttons = instagram.sentLog.at(-1).payload.message.quick_replies.map((q) => q.title);
-  assert.deepEqual(buttons, ["Já segui", "Vou seguir"]);
-  const r2 = await engine.processEvent({ id: "e2", origin: "postback", personId: "p1", payload: "FOLLOW_LATER:eu-quero", text: "Vou seguir" });
-  assert.equal(r2.action, "gate_will_follow");
-  instagram.mockFollower = true;
-  const r3 = await engine.processEvent({ id: "e3", origin: "postback", personId: "p1", payload: "FOLLOW_CHECK:eu-quero", text: "Já sigo" });
-  assert.equal(r3.action, "sent");
+  assert.equal(r1.action, "flow_started");
+  await engine.processEvent({ id: "e4", origin: "postback", personId: "p1", payload: "FLOW:eu-quero:objetivo:emagrecer", text: "Emagrecer" });
+  const r5 = await engine.processEvent({ id: "e5", origin: "postback", personId: "p1", payload: "FLOW:eu-quero:experiencia:ja-faco-jejum", text: "Já faço jejum" });
+  assert.equal(r5.action, "sent");
+  assert.ok(instagram.sentLog.some((x) => /link da bio/.test(x.payload.message.text || x.payload.message.attachment?.payload?.text || "")));
   server.closeAllConnections(); server.close();
 });
 
@@ -110,7 +107,7 @@ test("override desligado impede entrega em comentário daquele post", async () =
   const r = await engine.processEvent({ id: "c9", origin: "comment", personId: "p9", commentId: "c9", mediaId: "m9", text: "EU QUERO" });
   assert.equal(r.action, "no_match");
   const r2 = await engine.processEvent({ id: "c10", origin: "comment", personId: "p10", commentId: "c10", mediaId: "m10", text: "EU QUERO" });
-  assert.equal(r2.action, "gate_opened"); // comentário abre verificação de seguidor
+  assert.equal(r2.action, "flow_started"); // comentário abre fluxo direto, sem pedágio
   server.closeAllConnections(); server.close();
 });
 
@@ -124,7 +121,7 @@ test("painel v3: app com sidebar, início, construtor em nós e prévia DM", () 
   assert.match(ADMIN_HTML, /class="icon-btn dup-auto"/); // duplicar
   assert.match(ADMIN_HTML, /confirmDelete/); // confirmação própria antes de excluir
   assert.match(ADMIN_HTML, /openSheet/); // folha de toggles por post
-  for (const node of ["Gatilho", "Abertura com botão", "Verificação de seguidor", "Entrega"]) {
+  for (const node of ["Gatilho", "Convite de seguidor (suave)", "Convite suave", "Entrega"]) {
     assert.ok(ADMIN_HTML.includes(node), `nó ${node} ausente`);
   }
   assert.match(ADMIN_HTML, /class="connector"/); // nós conectados

@@ -7,17 +7,15 @@ import { normalizeAutomation } from "../lib/dynamic-config.js";
 import { TEMPLATES, instantiateTemplate } from "../lib/templates.js";
 import { ADMIN_HTML } from "../lib/admin-panel.js";
 
-// Regra do Junior (22/12): TODA automação começa com verificação de
-// seguidor. Já segue -> libera direto. Não segue -> pede pra seguir
-// (Já sigo/Vou seguir) e só libera após confirmar. Checagem só na
-// primeira vez por pessoa: verificado uma vez pula o gate pra sempre.
+// Regra do Junior (26/12): convite suave. Entrega nunca retida por
+// follow; checagem só personaliza o convite após o conteúdo.
 
 const quiet = { info() {}, warn() {}, error() {} };
 function auto(extra = {}) {
   return {
     id: "eu-quero", name: "EU QUERO", enabled: true, keyword: "EU QUERO",
     match: "contains", origins: ["comment", "dm", "story_reply"],
-    oncePerPerson: true,
+    oncePerPerson: true, flow: { enabled: false },
     // requireFollow=false legado NÃO desliga a regra global.
     requireFollow: false,
     messages: { comment: "entrega", dm: "entrega", story_reply: "entrega" },
@@ -47,26 +45,23 @@ test("seguidor recebe direto e fica marcado verificado", async () => {
   assert.ok(await store.rawGet("follower-verified:111"), "registro persistente de verificado");
 });
 
-test("não-seguidor não recebe: prompt Já sigo/Vou seguir; seguindo, libera e marca", async () => {
+test("não-seguidor recebe igual, com convite suave e link da bio", async () => {
   const { engine, instagram, store } = setup();
   instagram.mockFollower = false;
   const r1 = await engine.processEvent(dm());
-  assert.equal(r1.action, "gate_prompt");
+  assert.equal(r1.action, "sent");
   assert.equal(await store.rawGet("follower-verified:111"), null);
-  const titles = instagram.sentLog.at(-1).payload.message.quick_replies.map((q) => q.title);
-  assert.deepEqual(titles, ["Já sigo", "Vou seguir"]);
-  // Vou seguir reoferece Já sigo, sem liberar.
-  const r2 = await engine.processEvent({
-    id: "postback:1", origin: "postback", personId: "111", payload: "FOLLOW_LATER:eu-quero", text: "Vou seguir",
-  });
-  assert.equal(r2.action, "gate_will_follow");
-  // Seguiu e tocou Já sigo: libera e marca verificado.
-  instagram.mockFollower = true;
-  const r3 = await engine.processEvent({
-    id: "postback:2", origin: "postback", personId: "111", payload: "FOLLOW_CHECK:eu-quero", text: "Já sigo",
-  });
-  assert.equal(r3.action, "sent");
-  assert.ok(await store.rawGet("follower-verified:111"));
+  assert.match(instagram.sentLog.at(-1).payload.message.text, /entrega/);
+  assert.match(instagram.sentLog.at(-1).payload.message.text, /Também está no link da bio/);
+  assert.doesNotMatch(instagram.sentLog.at(-1).payload.message.text, /Já sigo|libero/);
+});
+
+test("checagem desconhecida entrega igual, sem exceção", async () => {
+  const { engine, instagram } = setup();
+  instagram.mockFollower = null;
+  const r = await engine.processEvent(dm());
+  assert.equal(r.action, "sent");
+  assert.match(instagram.sentLog.at(-1).payload.message.text, /link da bio/);
 });
 
 test("já verificado pula o gate nas próximas automações, mesmo comentando", async () => {
@@ -82,18 +77,14 @@ test("já verificado pula o gate nas próximas automações, mesmo comentando", 
   assert.ok(await store.rawGet("follower-verified:111"));
 });
 
-test("comentário de quem nunca verificou abre com botão; postback de seguidor libera", async () => {
-  const { engine, instagram, store } = setup();
-  instagram.mockFollower = true;
-  const opened = await engine.processEvent({
+test("comentário de não-seguidor entrega direto com convite suave", async () => {
+  const { engine, instagram } = setup();
+  instagram.mockFollower = false;
+  const r = await engine.processEvent({
     id: "comment:c1", origin: "comment", personId: "222", commentId: "c1", text: "EU QUERO",
   });
-  assert.equal(opened.action, "gate_opened");
-  const released = await engine.processEvent({
-    id: "postback:222", origin: "postback", personId: "222", payload: "FOLLOW_CHECK:eu-quero", text: "Quero receber",
-  });
-  assert.equal(released.action, "sent");
-  assert.ok(await store.rawGet("follower-verified:222"));
+  assert.equal(r.action, "sent");
+  assert.match(instagram.sentLog.at(-1).payload.message.text, /link da bio/);
 });
 
 test("opt-out explícito desliga só naquela automação; legado false não desliga", async () => {
@@ -101,7 +92,7 @@ test("opt-out explícito desliga só naquela automação; legado false não desl
   const { engine, instagram } = setup([auto(), livre]);
   instagram.mockFollower = false;
   assert.equal((await engine.processEvent(dm({ id: "m1", text: "LIVRE" }))).action, "sent");
-  assert.equal((await engine.processEvent(dm({ id: "m2", personId: "333" }))).action, "gate_prompt");
+  assert.equal((await engine.processEvent(dm({ id: "m2", personId: "333" }))).action, "sent");
 });
 
 test("normalize: padrão ligado; só followGateOptOut desliga", () => {
@@ -113,14 +104,14 @@ test("normalize: padrão ligado; só followGateOptOut desliga", () => {
   assert.equal(off.followGateOptOut, true);
 });
 
-test("modelos todos nascem com verificação ligada", () => {
+test("modelos todos nascem com convite suave ligado", () => {
   assert.ok(TEMPLATES.length >= 10);
   for (const t of TEMPLATES) assert.equal(t.automation.requireFollow, true, t.id);
   assert.equal(instantiateTemplate("alma-socio-franco", []).requireFollow, true);
 });
 
-test("painel: interruptor vem ligado e texto diz primeira vez", () => {
-  assert.match(ADMIN_HTML, /Verificação de seguidor \(primeira vez\)/);
+test("painel: interruptor vem ligado e texto diz convite suave", () => {
+  assert.match(ADMIN_HTML, /Convite de seguidor \(suave\)/);
   assert.match(ADMIN_HTML, /followGateOptOut:!\\\$?\("f-requireFollow"\)\.checked|followGateOptOut:!/);
   assert.match(ADMIN_HTML, /requireFollow:true/); // nova automação nasce ligada
 });

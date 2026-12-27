@@ -44,7 +44,7 @@ Rodando de verdade na conta **@junior.paleo desde 22/12/2026**:
     toggle grande; busca, editar, duplicar (nasce pausada), excluir com
     confirmação;
   - **Construtor de fluxo** — nós conectados (gatilho → abertura →
-    verificação de seguidor → entrega) com prévia de conversa estilo DM
+    convite suave de seguidor → entrega) com prévia de conversa estilo DM
     do Instagram atualizando ao digitar;
   - **Posts** — grade de posts/reels e stories ativos; tocar num post
     liga/desliga cada automação **só naquele post**;

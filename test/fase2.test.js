@@ -17,10 +17,11 @@ import { validateSnapshot, importSnapshots, getAdsState, saveAdsMap, computeAdsC
 import { funnelMetaForKeyword, conversionPairs } from "../lib/funnels.js";
 
 const quiet = { info() {}, warn() {}, error() {} };
-function setup(now) {
+function setup(nowOrConfig) {
   const store = new MemoryStore();
   const instagram = new InstagramClient({ igUserId: "999", dryRun: true });
-  const engine = new Engine({ config: loadConfig(), store, instagram, logger: quiet, ...(now ? { now } : {}) });
+  const isConfig = nowOrConfig && typeof nowOrConfig === "object";
+  const engine = new Engine({ config: isConfig ? nowOrConfig : loadConfig(), store, instagram, logger: quiet, ...(!isConfig && nowOrConfig ? { now: nowOrConfig } : {}) });
   return { store, instagram, engine };
 }
 const leadInput = (over = {}) => ({
@@ -50,6 +51,8 @@ test("contadores: trigger/no_match/already_attended/duplicate/sent com denominad
   const { engine, store } = setup();
   const ev = { id: "message:c1", origin: "dm", personId: "111", username: "p", text: "EU QUERO", mediaId: "m1" };
   await engine.processEvent(ev);
+  await engine.processEvent({ id: "postback:c1:obj", origin: "postback", personId: "111", text: "Emagrecer", payload: "FLOW:eu-quero:objetivo:emagrecer" });
+  await engine.processEvent({ id: "postback:c1:exp", origin: "postback", personId: "111", text: "Já faço jejum", payload: "FLOW:eu-quero:experiencia:ja-faco-jejum" });
   await engine.processEvent(ev); // duplicado
   await engine.processEvent({ ...ev, id: "message:c2" }); // já atendido
   await engine.processEvent({ id: "message:x1", origin: "dm", personId: "222", text: "oi tudo bem" }); // no_match
@@ -90,7 +93,9 @@ test("conversão fora da janela de 30d não conta e vira não atribuído", async
 });
 
 test("falha de métrica nunca quebra entrega", async () => {
-  const { engine, store, instagram } = setup();
+  const config = loadConfig();
+  config.automations.find((a) => a.id === "eu-quero").flow = { enabled: false };
+  const { engine, store, instagram } = setup(config);
   store.rawIncr = async () => { throw new Error("redis caiu"); };
   store.rawSAdd = async () => { throw new Error("redis caiu"); };
   const r = await engine.processEvent({ id: "message:m1", origin: "dm", personId: "111", text: "EU QUERO" });

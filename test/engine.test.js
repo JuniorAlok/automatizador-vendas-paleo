@@ -4,7 +4,7 @@ import { Engine } from "../lib/engine.js";
 import { MemoryStore } from "../lib/store.js";
 import { InstagramClient, buildPrivateReplyPayload } from "../lib/instagram.js";
 import { parseWebhookPayload, verifyHandshake, verifySignature, signBody } from "../lib/webhook.js";
-import { keywordMatches } from "../lib/normalize.js";
+import { keywordMatches, neutralizeKeywordMention } from "../lib/normalize.js";
 import { loadConfig } from "../lib/config.js";
 
 const quiet = { info() {}, warn() {}, error() {} };
@@ -13,6 +13,11 @@ function setup(config = loadConfig()) {
   const instagram = new InstagramClient({ igUserId: "999", dryRun: true });
   const engine = new Engine({ config, store, instagram, logger: quiet });
   return { store, instagram, engine };
+}
+// Completa as 2 perguntas do fluxo EU QUERO/PALEO via postbacks.
+async function answerFlow(engine, personId, suffix = "") {
+  await engine.processEvent({ id: `postback:${personId}:obj${suffix}`, origin: "postback", personId, text: "Emagrecer", payload: "FLOW:eu-quero:objetivo:emagrecer" });
+  return engine.processEvent({ id: `postback:${personId}:exp${suffix}`, origin: "postback", personId, text: "Já faço jejum", payload: "FLOW:eu-quero:experiencia:ja-faco-jejum" });
 }
 const commentEvent = (over = {}) => ({
   id: "comment:c1", origin: "comment", personId: "111", username: "pessoa",
@@ -35,13 +40,21 @@ test("matching: caixa/acento/pontuação casam, palavra colada não", () => {
   const a = { keyword: "EU QUERO", match: "contains" };
   assert.equal(keywordMatches("eu quero!!", a), true);
   assert.equal(keywordMatches("Eu Quero o link", a), true);
-  assert.equal(keywordMatches("EUQUERO", a), false);
+  // PALEO aprovado por Junior em 23/12/2026 como palavra curta do EU QUERO.
+  for (const v of ["PALEO", "paleo", "Paleo!", "quero o PALEO", "PALEOLITICO", "paleolítico", "EUQUERO", "euquero"])
+    assert.equal(keywordMatches(v, a), true, v);
+  for (const v of ["paleoliticos", "xpaleo", "paleozoico", "quero", "eu", "pale"])
+    assert.equal(keywordMatches(v, a), false, v);
   assert.equal(keywordMatches("INSTALEI", { keyword: "INSTALEI", match: "exact" }), true);
   assert.equal(keywordMatches("instalei ontem", { keyword: "INSTALEI", match: "exact" }), false);
   // Variantes de digitação aprovadas do PROMPT (caso real "Piompt" 22/12).
   const prompt = { keyword: "PROMPT", match: "contains" };
   for (const v of ["PROMPT", "Piompt", "promt", "PRONT!"]) assert.equal(keywordMatches(v, prompt), true, v);
   assert.equal(keywordMatches("pronto", prompt), false);
+  // Texto legado de produção neutralizado sem mudar promessa/link.
+  const legacy = "Fala! 🦴 Tu comentaste EU QUERO, então aqui está o Paleolítico, de graça:";
+  assert.equal(neutralizeKeywordMention(legacy, a), "Fala! 🦴 Aqui está o Paleolítico, de graça:");
+  assert.equal(neutralizeKeywordMention(legacy, prompt), legacy);
 });
 
 test("parser: comentário, story reply, DM, postback e eco ignorado", () => {
@@ -57,17 +70,14 @@ test("parser: comentário, story reply, DM, postback e eco ignorado", () => {
   assert.deepEqual(events.map((e) => e.origin), ["comment", "story_reply", "story_mention", "postback"]);
 });
 
-test("comentário EU QUERO abre gate e, seguidor, entrega texto aprovado e link grátis", async () => {
+test("comentário EU QUERO abre fluxo direto e entrega texto aprovado e link grátis", async () => {
   const { engine, instagram } = setup();
   instagram.mockFollower = true;
   const opened = await engine.processEvent(commentEvent());
-  assert.equal(opened.action, "gate_opened");
-  const result = await engine.processEvent({
-    id: "postback:111:eu", origin: "postback", personId: "111", text: "Quero o link",
-    payload: "FOLLOW_CHECK:eu-quero",
-  });
-  assert.equal(result.action, "sent");
-  const payload = instagram.sentLog.at(-1).payload;
+  assert.equal(opened.action, "flow_started");
+  const delivered = await answerFlow(engine, "111");
+  assert.equal(delivered.action, "sent");
+  const payload = instagram.sentLog.find((s) => /gratis\.paleolitico/.test(s.payload.message.text || "")).payload;
   assert.deepEqual(payload.recipient, { id: "111" });
   assert.match(payload.message.text, /gratis\.paleolitico\.com\.br/);
   assert.match(payload.message.text, /INSTALEI/);
@@ -90,22 +100,27 @@ test("uma vez por pessoa: segundo comentário da mesma pessoa não reenvia", asy
   const { engine, instagram } = setup();
   instagram.mockFollower = true;
   await engine.processEvent(commentEvent());
-  await engine.processEvent({
-    id: "postback:111:eu2", origin: "postback", personId: "111", text: "Quero o link",
-    payload: "FOLLOW_CHECK:eu-quero",
-  });
+  await answerFlow(engine, "111");
   const sentBefore = instagram.sentLog.length;
   const second = await engine.processEvent(commentEvent({ id: "comment:c2", commentId: "c2" }));
   assert.equal(second.action, "already_attended");
   assert.equal(instagram.sentLog.length, sentBefore);
 });
 
-test("story reply usa variante de story; DM usa variante de DM", async () => {
+test("PALEO no story e EU QUERO na DM entregam texto neutro, sem desencontro de palavra", async () => {
   const { engine, instagram } = setup();
-  await engine.processEvent({ id: "message:s1", origin: "story_reply", personId: "222", text: "EU QUERO" });
-  assert.match(instagram.sentLog[0].payload.message.text, /respondeste EU QUERO no story/);
+  await engine.processEvent({ id: "message:s1", origin: "story_reply", personId: "222", text: "PALEO" });
+  await answerFlow(engine, "222");
+  const delivery222 = instagram.sentLog.find((s) => s.payload.recipient.id === "222" && /Paleolítico/.test(s.payload.message.text || ""));
+  assert.match(delivery222.payload.message.text, /Aqui está o Paleolítico, de graça/);
+  assert.doesNotMatch(delivery222.payload.message.text, /EU QUERO/);
   await engine.processEvent({ id: "message:d1", origin: "dm", personId: "333", text: "EU QUERO" });
-  assert.match(instagram.sentLog[1].payload.message.text, /mandaste EU QUERO/);
+  await answerFlow(engine, "333");
+  const delivery333 = instagram.sentLog.find((s) => s.payload.recipient.id === "333" && /Paleolítico/.test(s.payload.message.text || ""));
+  assert.match(delivery333.payload.message.text, /Aqui está o Paleolítico, de graça/);
+  // Mesma automação: quem já recebeu por PALEO não recebe de novo por EU QUERO.
+  const again = await engine.processEvent({ id: "message:d2", origin: "dm", personId: "222", text: "EU QUERO" });
+  assert.equal(again.action, "already_attended");
 });
 
 test("INSTALEI envia oferta Plus uma única vez", async () => {
@@ -139,36 +154,28 @@ function gateConfig() {
   return config;
 }
 
-test("follower gate: comentário abre com botão, postback de seguidor libera link", async () => {
+test("convite suave: comentário de seguidor entrega link sem convite", async () => {
   const { engine, instagram } = setup(gateConfig());
   instagram.mockFollower = true;
-  const opened = await engine.processEvent(commentEvent({ text: "LINK" }));
-  assert.equal(opened.action, "gate_opened");
-  assert.equal(instagram.sentLog[0].payload.message.quick_replies[0].payload, "FOLLOW_CHECK:exemplo-follow-gate");
-  const released = await engine.processEvent({
-    id: "postback:111:1", origin: "postback", personId: "111", text: "Já segui",
-    payload: "FOLLOW_CHECK:exemplo-follow-gate",
-  });
-  assert.equal(released.action, "sent");
-  // Exemplo tem botão de link: entrega em button template web_url.
+  const r = await engine.processEvent(commentEvent({ text: "LINK" }));
+  assert.equal(r.action, "sent");
   const att = instagram.sentLog.at(-1).payload.message.attachment;
   assert.equal(att.payload.template_type, "button");
   assert.match(att.payload.buttons[0].url, /example\.com/);
 });
 
-test("follower gate: não-seguidor recebe prompt e estoura tentativas vira exceção", async () => {
+test("convite suave: não-seguidor recebe link e convite, sem exceção por tentativas", async () => {
   const { engine, instagram } = setup(gateConfig());
   instagram.mockFollower = false;
-  await engine.processEvent({ id: "message:g1", origin: "dm", personId: "555", text: "LINK" });
-  assert.match(instagram.sentLog.at(-1).payload.message.text, /Segue o perfil|não apareceu/);
-  let last;
-  for (let i = 0; i < 3; i++) {
-    last = await engine.processEvent({
-      id: `postback:555:${i}`, origin: "postback", personId: "555", text: "Já segui",
-      payload: "FOLLOW_CHECK:exemplo-follow-gate",
-    });
-  }
-  assert.equal(last.action, "exception");
+  const r = await engine.processEvent({ id: "message:g1", origin: "dm", personId: "555", text: "LINK" });
+  assert.equal(r.action, "sent");
+  const att = instagram.sentLog.at(-1).payload.message.attachment;
+  assert.match(att.payload.text, /link da bio/);
+  const again = await engine.processEvent({
+    id: "postback:555:0", origin: "postback", personId: "555", text: "Já segui",
+    payload: "FOLLOW_CHECK:exemplo-follow-gate",
+  });
+  assert.equal(again.action, "already_attended");
 });
 
 test("rate limit próprio bloqueia acima do teto configurado", async () => {
@@ -176,6 +183,7 @@ test("rate limit próprio bloqueia acima do teto configurado", async () => {
   config.rateLimit.maxSendsPerHour = 1;
   const { engine } = setup(config);
   await engine.processEvent({ id: "message:r1", origin: "dm", personId: "111", text: "EU QUERO" });
+  await answerFlow(engine, "111");
   const blocked = await engine.processEvent({ id: "message:r2", origin: "dm", personId: "999", text: "EU QUERO" });
   assert.equal(blocked.action, "rate_limited");
 });

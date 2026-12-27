@@ -32,21 +32,21 @@ Nasceu do funil EU QUERO do @junior.paleo (antes varredura manual a cada
   Sem botões configurados, a entrega é o texto puro de sempre.
 - **Modelos prontos** (`lib/templates.js`): biblioteca limpa dos produtos
   (Paleolítico Grátis/Plus, INSTALEI, Diagnóstico, Essencial, Performance,
-  Diretor de IA, Setup Guiado, Revisão, Afiliados, LINK com gate) na aba
+  Diretor de IA, Setup Guiado, Revisão, Afiliados, LINK com convite suave) na aba
   Automações. "Usar modelo" duplica pra lista do dono, **pausado**, com
   link só em botão; ele edita frase/botão e liga no post que quiser
   (Posts → tocar no post → toggle). Status honesto no card: em teste,
   aguardando ativação ou em preparação quando o produto ainda não abriu.
   Resposta pública rotativa curta ao comentário (best-effort, nunca
   derruba a DM).
-- **Verificação de seguidor em TODAS as automações** (regra do dono):
+- **Convite suave de seguidor em TODAS as automações** (regra do dono):
   abertura com botão → toque → checagem `is_user_follow_business` → quem já
   segue recebe direto; quem não segue é pedido pra seguir (Já sigo/Vou
   seguir, tentativas limitadas; desconhecido vira exceção, nunca libera no
   escuro). **Checagem só na primeira vez por pessoa**: seguidor confirmado
   grava registro persistente (`follower-verified:{person}`) e pula o gate
   em todas as próximas automações. Desligar é por automação, no painel
-  (interruptor "Verificação de seguidor (primeira vez)", grava
+  (interruptor "Convite de seguidor (suave)", grava
   `followGateOptOut=true`); `requireFollow=false` antigo não desliga.
 - Exceções (link quebrado, parceria, reclamação, pagamento…) **sobem sem
   resposta automática**, registradas para revisão humana.
@@ -57,7 +57,7 @@ Nasceu do funil EU QUERO do @junior.paleo (antes varredura manual a cada
   Posts, Atendidos); Início com cards de estatísticas e atalhos; automações
   em cards com busca, toggle grande, editar/duplicar/excluir (com confirmação);
   construtor de fluxo em nós conectados (gatilho → abertura com botão →
-  verificação de seguidor Já sigo/Vou seguir → entrega) com prévia de conversa
+  convite suave de seguidor Já sigo/Vou seguir → entrega) com prévia de conversa
   estilo DM ao lado; grade de posts/reels/stories com badge de automações
   ativas e folha de toggles **por post específico**; atendidos e exceções.
   Config dinâmica persiste no Upstash (seed do arquivo na 1ª leitura), sem
@@ -68,7 +68,7 @@ Nasceu do funil EU QUERO do @junior.paleo (antes varredura manual a cada
 Exemplo versionado em `config/automations.example.json`: EU QUERO → link do
 Paleolítico grátis, INSTALEI → oferta Plus (textos aprovados em 20–21/12/2026;
 a variante de DM "Tu mandaste EU QUERO" é adaptação da aprovada e pede o sim
-do dono antes de ir ao ar) e um exemplo desligado de follower gate.
+do dono antes de ir ao ar) e um exemplo desligado de convite suave.
 
 ## Rodar local (sem conta Meta)
 
@@ -135,15 +135,51 @@ Sem `IG_ACCESS_TOKEN` o cliente roda em **dry-run**: nenhum envio real.
   hasheado, dedupe por WhatsApp hasheado, CORS só das origens em
   `LEADS_CORS_ORIGINS` (default junior.paleolitico.com.br + www). Painel
   lista e exporta CSV autenticado (escape anti formula-injection).
+- **Leads da DM (fluxo multi-etapas, 23/12/2026)**: o EU QUERO/PALEO
+  pergunta objetivo e experiência com quick replies antes da entrega e
+  WhatsApp opcional depois (`lib/dm-flow.js`). A entrega nunca fica refém:
+  texto fora do roteiro ou re-disparo da palavra entrega na hora; abandono
+  espera a pessoa voltar (sem cron de timeout, janela de 24h da Meta);
+  "Agora não"/número inválido encerra sem insistir; exceção escala como
+  sempre. Lead persistido no store (`mc:dm-lead:{automação}:{pessoa}` +
+  índice `mc:dm-leads`): pessoa, username, origem, palavra usada, objetivo,
+  experiência, WhatsApp opcional, status iniciou/respondeu/entregue/
+  instalou e datas de cada etapa. INSTALEI marca o mesmo lead como
+  instalou. Configurável por automação via campo `flow` (JSON na API do
+  painel; etapas/opções/textos), `flow:{enabled:false}` desliga; sem
+  `flow` gravado, o EU QUERO usa o padrão aprovado. Editor visual ainda
+  não edita as etapas — só preserva.
 - **Painel "Leads e métricas"**: agregados por automação/palavra/origem/
-  mídia, funis, leads e seção de anúncios (lazy load).
+  mídia, funis, leads da DM, leads do formulário e seção de anúncios
+  (lazy load).
+- **Insights do lead da DM (24/12/2026)**: cada lead mostra nome/@/foto
+  quando o webhook (comentário) ou a User Profile API (DM/story/postback,
+  best-effort com cache) trazem — sem @ vira "sem @ registrado" + ID
+  mascarado, nunca inventado. Card com status visual, etapa alcançada
+  (entrou → objetivo → experiência → entrega → clicou → WhatsApp →
+  instalou), linha do tempo, fluxos usados (primeiro fluxo x recorrente,
+  do registro de pessoa + atendidos), objetivo/experiência, WhatsApp e
+  cliques. Visão geral por período (hoje/7/30/tudo): KPIs, funil por
+  etapa com taxas, taxa de clique, novos x recorrentes, por palavra/
+  origem, busca e filtro por status/fluxo. CSV com os campos novos.
+- **Clique no cartão (link)**: a Meta não avisa clique em botão `web_url`.
+  Com base pública (`CLICK_BASE_URL`/`PUBLIC_BASE_URL`, ou a URL que a
+  Vercel injeta), o botão da entrega vira redirect próprio `/r/{uuid}`
+  que registra o clique e redireciona só p/ destino https gravado na
+  entrega (sem open redirect). Sem base, sai a URL original e nenhum
+  clique é prometido. Toque em quick-reply/postback conta separado,
+  rotulado como botão. Entrega antiga (antes do tracking) não tem
+  clique registrado — o painel diz isso, não estima.
 - **Anúncios**: snapshot importado (`POST /api/admin/ads/import`, sessão ou
   `ADS_INGEST_TOKEN` se cadastrado), mapa anúncio→automação editável e
   custo por gatilho/lead/conversão rotulado **exato (mídia)** vs
   **estimado (automação)**. Não é tempo real: o token do conector Meta do
   Muse não roda na Vercel — ponte e limites em `docs/ADS-BRIDGE.md`.
 - APIs: `GET /api/admin/metrics?days=30`, `GET /api/admin/leads`,
-  `GET /api/admin/leads.csv`, `GET /api/admin/ads`,
+  `GET /api/admin/leads.csv`,
+  `GET /api/admin/dm-leads?days=1|7|30&q=&status=&automation=&origin=`
+  (leads enriquecidos + `summary`), `GET /api/admin/dm-leads.csv?days=`,
+  `GET /r/{uuid}` (redirect rastreado), `GET /api/admin/ads`,
   `GET/PUT /api/admin/ads/map`, `POST /api/admin/ads/import`.
 - Supabase: rode o `supabase/schema.sql` atualizado (colunas de atribuição +
   `mc_kv`); sem rodar, atendido grava no formato antigo e métricas/leads
@@ -165,7 +201,7 @@ Sem `IG_ACCESS_TOKEN` o cliente roda em **dry-run**: nenhum envio real.
 
 - **Grátis (base)**: este repo — 1 conta, palavra-chave → DM, painel mínimo.
   Bom de verdade para uso real; gera prova e aprendizado.
-- **Pago (Plus/serviço)**: instalação guiada, follower gate + fluxos com
+- **Pago (Plus/serviço)**: instalação guiada, convite suave + fluxos com
   botões, lembretes dentro da janela, relatórios de conversão
   (comentário → DM → resposta → venda), multi-automação por mídia/campanha e
   suporte de App Review para operar contas de clientes.
@@ -187,6 +223,7 @@ lib/templates.js    biblioteca de modelos prontos dos produtos (duplica pausado)
 lib/funnels.js      funis por palavra-chave (etapas, próximo passo, captura)
 lib/metrics.js      contadores diários, pessoa/etapas, agregação e conversão
 lib/leads.js        leads com consentimento, dedupe, rate limit e CSV seguro
+lib/dm-flow.js      fluxo multi-etapas na DM + lead da DM (captura e CSV)
 lib/ads-import.js   snapshot de anúncios, mapa e custo exato vs estimado
 config/             automações (exemplo versionado; real fora do Git)
 supabase/schema.sql tabelas mc_events, mc_attended, mc_gate_state

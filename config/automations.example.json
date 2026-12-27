@@ -25,6 +25,11 @@
       "name": "EU QUERO → Paleolítico grátis",
       "enabled": true,
       "keyword": "EU QUERO",
+      "aliases": [
+        "PALEO",
+        "PALEOLITICO",
+        "EUQUERO"
+      ],
       "match": "contains",
       "origins": [
         "comment",
@@ -35,17 +40,74 @@
       "oncePerPerson": true,
       "requireFollow": true,
       "messages": {
-        "comment": "Fala! 🦴 Tu comentaste EU QUERO, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto\n   de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse?\n   A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição\n   com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
-        "dm": "Fala! 🦴 Tu mandaste EU QUERO, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto\n   de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse?\n   A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição\n   com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
-        "story_reply": "Fala! 🦴 Tu respondeste EU QUERO no story, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse? A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
-        "story_mention": "Fala! 🦴 Tu respondeste EU QUERO no story, então aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse? A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊"
+        "comment": "Fala! 🦴 Aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto\n   de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse?\n   A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição\n   com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
+        "dm": "Fala! 🦴 Aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto\n   de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse?\n   A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição\n   com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
+        "story_reply": "Fala! 🦴 Aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse? A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊",
+        "story_mention": "Fala! 🦴 Aqui está o Paleolítico, de graça:\n\n👉 https://gratis.paleolitico.com.br\n\n1. Preenche o formulário rápido (1 minuto) — ele já monta teu texto de instalação com teus dados.\n2. Toca em COPIAR e cola o texto no teu Muse. Ainda não tens Muse? A própria página te guia pra criar a conta, leva poucos minutos.\n3. Ele instala o painel completo e vazio: jejum automático, refeição com foto e macros, evolução. Começa pelo quiz com teus dados.\n\nInstalou? Responde aqui só: INSTALEI\nAssim eu sei que deu certo e te mando o próximo passo. 👊"
       },
       "gate": {
-        "openingMessage": "Fala! 🦴 Tocaste no botão e eu libero o link aqui mesmo.",
+        "openingMessage": "Fala! 🦴 Aqui está o que pediste.",
         "buttonTitle": "Quero o link",
-        "followPrompt": "Quase lá 🦴 Segue o perfil e toca em Já segui que eu confiro e libero.",
-        "alreadyFollowedButton": "Já segui",
+        "followPrompt": "Se quiser acompanhar, segue o perfil 🦴 Também está no link da bio.",
+        "alreadyFollowedButton": "Quero acompanhar",
         "maxGateAttempts": 3
+      },
+      "flow": {
+        "enabled": true,
+        "steps": [
+          {
+            "id": "objetivo",
+            "field": "objetivo",
+            "question": "Boa! 🦴 Antes de te mandar o sistema grátis: qual é o teu objetivo principal?",
+            "options": [
+              {
+                "value": "emagrecer",
+                "label": "Emagrecer"
+              },
+              {
+                "value": "ganhar-massa",
+                "label": "Ganhar massa"
+              },
+              {
+                "value": "jejum-energia",
+                "label": "Jejum e energia"
+              },
+              {
+                "value": "organizar-alimentacao",
+                "label": "Organizar comida"
+              }
+            ]
+          },
+          {
+            "id": "experiencia",
+            "field": "experiencia",
+            "question": "E como estás hoje?",
+            "options": [
+              {
+                "value": "comecando-do-zero",
+                "label": "Começando do zero"
+              },
+              {
+                "value": "ja-faco-paleo",
+                "label": "Já faço paleo"
+              },
+              {
+                "value": "ja-faco-jejum",
+                "label": "Já faço jejum"
+              },
+              {
+                "value": "performance",
+                "label": "Quero performance"
+              }
+            ]
+          }
+        ],
+        "whatsapp": {
+          "enabled": true,
+          "question": "Queres que eu te acompanhe no WhatsApp? Manda teu número com DDD, ou toca em Agora não.",
+          "skipLabel": "Agora não",
+          "thanks": "Recebido! 🦴 Te chamo por lá. Bom treino, caçador."
+        }
       }
     },
     {
@@ -84,10 +146,10 @@
         "story_reply": "https://example.com/seu-link"
       },
       "gate": {
-        "openingMessage": "Fala! 🦴 Toca no botão abaixo que eu confiro se já segues o perfil e libero o link.",
+        "openingMessage": "Fala! 🦴 Aqui está o que pediste.",
         "buttonTitle": "Quero o link",
-        "followPrompt": "Ainda não apareceu aqui 🦴 Segue o perfil, espera uns segundos e toca em Já segui.",
-        "alreadyFollowedButton": "Já segui",
+        "followPrompt": "Se quiser acompanhar, segue o perfil 🦴 Também está no link da bio.",
+        "alreadyFollowedButton": "Quero acompanhar",
         "maxGateAttempts": 3
       },
       "delivery": {
@@ -104,7 +166,11 @@
       "name": "PROMPT → Mini-eu 3D no Muse",
       "enabled": true,
       "keyword": "PROMPT",
-      "aliases": ["PIOMPT", "PROMT", "PRONT"],
+      "aliases": [
+        "PIOMPT",
+        "PROMT",
+        "PRONT"
+      ],
       "match": "contains",
       "origins": [
         "comment",

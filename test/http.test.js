@@ -41,7 +41,7 @@ test("POST /webhook assinado processa comentário EU QUERO", async () => {
   });
   assert.equal(res.status, 200);
   const data = await res.json();
-  assert.equal(data.results[0].action, "gate_opened"); // regra global: comentário abre verificação
+  assert.equal(data.results[0].action, "flow_started"); // gate suave: comentário abre fluxo direto
   assert.equal(instagram.sentLog.length, 1);
 });
 

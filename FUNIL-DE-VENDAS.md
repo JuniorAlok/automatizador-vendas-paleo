@@ -1,7 +1,7 @@
 # Funil de vendas — Automatizador de Vendas Paleo 🦴
 
 Micro-solução pronta que vive dentro do Muse do cliente: comentário, story
-ou DM com palavra-chave vira DM com botões de link, verificação de seguidor
+ou DM com palavra-chave vira DM com botões de link, convite suave de seguidor
 na primeira vez, painel visual com posts e toggle por post. Setup único
 **R$ 499** (confirmado por Junior em 2026-12-22), sem mensalidade de
 plataforma de automação — roda nas contas do cliente (Vercel + Upstash).
@@ -14,7 +14,7 @@ plataforma de automação — roda nas contas do cliente (Vercel + Upstash).
    - Entrega na DM com botões: "Garantir setup R$ 499" → checkout
      Kirvano ativo e "Ver como funciona" → página de venda. Link só em
      botão, nunca no meio do texto.
-   - Verificação de seguidor na primeira vez (regra global do produto).
+   - Convite suave de seguidor na primeira vez (regra global do produto).
 2. **Página de venda**
    - https://junior.paleolitico.com.br/automacoes (PT/ES/EN), card na home
      e link na bio. Prova honesta: rodando na conta do Junior desde
