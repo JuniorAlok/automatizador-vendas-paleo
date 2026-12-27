@@ -38,11 +38,12 @@ comportamento real da API oficial do Instagram, não letra miúda nossa.
   segunda DM da mesma automação. Sem DM fria (para quem nunca falou
   com você), sem lembrete fora da janela, sem "só passando para
   lembrar".
-- O **convite suave de seguidor** (Já sigo / Vou seguir) só pode ser checado
-  depois de DM ou toque em botão — comentário sozinho não habilita a
-  checagem. Resultado desconhecido vira exceção para você, nunca
-  libera o link no escuro. Follow novo pode demorar segundos para
-  refletir na checagem.
+- O **convite de seguidor é suave**: a entrega nunca fica retida por
+  follow. A checagem só personaliza — quem já segue recebe sem convite;
+  quem não segue, ou quando a checagem é desconhecida, recebe igual,
+  com convite depois da entrega e caminho alternativo pelo link da
+  bio. Exigir follow para liberar conteúdo é tratado como spam pela
+  política da Meta, por isso não existe pedágio de follow.
 
 ## Anti-spam e limites de volume
 

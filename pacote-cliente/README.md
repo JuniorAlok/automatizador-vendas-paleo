@@ -34,13 +34,15 @@ Rodando de verdade na conta **@junior.paleo desde 22/12/2026**:
 - **DM com botões de link** (até 3 botões, título até 20 caracteres,
   URL https validada). Se a Meta recusar o template de botões, cai
   automaticamente para texto + link — a entrega não se perde.
-- **Gate de seguidor** (opcional, desligado por padrão): só libera o
-  link depois de seguir, com botões **Já sigo** / **Vou seguir** e
-  rechecagem real de seguidor, com tentativas limitadas.
+- **Convite de seguidor (suave)**: a entrega nunca fica retida por
+  follow. Quem já segue recebe direto; quem não segue recebe igual e,
+  depois da entrega, um convite suave para acompanhar o perfil, com o
+  caminho alternativo pelo link da bio. A checagem só personaliza a
+  mensagem, nunca bloqueia o conteúdo.
 - **Painel visual `/admin`** (identidade brasa, sem framework):
   - **Início** — cards de automações ligadas, DMs enviadas, posts/stories
     com automação e exceções;
-  - **Automações** — cards com palavra-chave, origens, escopo, gate e
+  - **Automações** — cards com palavra-chave, origens, escopo, convite suave e
     toggle grande; busca, editar, duplicar (nasce pausada), excluir com
     confirmação;
   - **Construtor de fluxo** — nós conectados (gatilho → abertura →

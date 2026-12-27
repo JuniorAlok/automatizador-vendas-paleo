@@ -84,8 +84,9 @@ uma sessão guiada só.
       têm textos próprios; mensagem completa numa DM só (link/instrução
       + próximo passo), até 1.000 caracteres. Botões de link: até 3,
       título até 20 caracteres, URL https.
-- [ ] Decisão sobre **convite suave de seguidor** (só liberar após seguir):
-      padrão desligado; ligue só se for estratégia consciente.
+- [ ] Decisão sobre **convite suave de seguidor**: a entrega nunca é
+      retida por follow; o convite vai depois da entrega, com caminho
+      alternativo pelo link da bio. Pode desligar por automação.
 
 ## Teste
 

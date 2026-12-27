@@ -226,8 +226,9 @@ ativada, banco plugado com persistência provada, `DRY_RUN=1`.
 - Repita o gatilho: **não pode duplicar** o registro de atendimento.
 - Teste uma exceção (ex.: "quero parceria"): nenhuma resposta
   automática; exceção visível no painel.
-- Se o gate estiver ligado: sem seguir → pede follow; seguindo →
-  libera (follow novo pode demorar segundos para refletir).
+- Convite suave: sem seguir → recebe a entrega igual, com convite
+  depois e caminho pelo link da bio; seguindo → recebe sem convite.
+  A entrega nunca fica retida por follow.
 
 ## Passo 8 — Ligar pra valer
 
@@ -253,8 +254,8 @@ ativada, banco plugado com persistência provada, `DRY_RUN=1`.
    de conversa ao lado. Modelo de produto ainda não aberto nasce
    marcado (em teste/aguardando ativação/em preparação) e continua
    pausado até o cliente abrir.
-3. Defina escopo: todos os posts ou posts selecionados; gate de
-   seguidor ligado/desligado conforme a decisão do Passo 0.
+3. Defina escopo: todos os posts ou posts selecionados; convite suave
+   de seguidor ligado/desligado conforme a decisão do Passo 0.
 4. **Ativar por post:** publique o post/reel → painel **Posts** →
    toque no post → ligue a automação **só nele** (toggle por automação
    naquele post; desligar grava override e o bot ignora só aquele
