@@ -38,11 +38,11 @@ test("usar modelo: duplica pausado com id único e normaliza", () => {
   assert.throws(() => instantiateTemplate("nao-existe", []), /modelo não encontrado/);
 });
 
-test("paleo-automacoes: AUTOMAÇÃO contains, 3 origens, botões certos, nasce pausado", () => {
+test("paleo-automacoes: AUTOMAÇÃO exact (palavra isolada), 3 origens, botões certos, nasce pausado", () => {
   const t = TEMPLATES.find((x) => x.id === "paleo-automacoes");
   assert.ok(t);
   assert.equal(t.keyword, "AUTOMAÇÃO");
-  assert.equal(t.automation.match, "contains");
+  assert.equal(t.automation.match, "exact");
   assert.deepEqual(t.automation.origins, ["comment", "story_reply", "dm"]);
   assert.equal(t.automation.enabled, false);
   assert.match(t.note, /R\$ 499/);

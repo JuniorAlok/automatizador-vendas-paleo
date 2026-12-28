@@ -25,7 +25,7 @@ test("merge: estado antigo sem seededAutomationIds — novo do seed entra ativo,
   const by = Object.fromEntries(state.automations.map((a) => [a.id, a]));
   assert.equal(by["prompt-mini-eu"].enabled, true);
   assert.equal(by["prompt-mini-eu"].keyword, "PROMPT");
-  assert.equal(by["prompt-mini-eu"].match, "contains");
+  assert.equal(by["prompt-mini-eu"].match, "exact");
   assert.deepEqual(by["prompt-mini-eu"].origins, ["comment", "story_reply", "dm"]);
   assert.equal(by["prompt-mini-eu"].oncePerPerson, true);
   assert.equal(by["prompt-mini-eu"].requireFollow, true); // regra global de verificação

@@ -36,25 +36,45 @@ test("assinatura HMAC válida passa, adulterada falha", () => {
   assert.equal(verifySignature(raw, null, "app-secret"), false);
 });
 
-test("matching: caixa/acento/pontuação casam, palavra colada não", () => {
+test("matching: só palavra isolada/exata dispara (Junior, 28/12/2026)", () => {
+  // match:"contains" legado na config não reabre o falso gatilho.
   const a = { keyword: "EU QUERO", match: "contains" };
-  assert.equal(keywordMatches("eu quero!!", a), true);
-  assert.equal(keywordMatches("Eu Quero o link", a), true);
-  // PALEO aprovado por Junior em 23/12/2026 como palavra curta do EU QUERO.
-  for (const v of ["PALEO", "paleo", "Paleo!", "quero o PALEO", "PALEOLITICO", "paleolítico", "EUQUERO", "euquero"])
+  // Exata dispara; caixa/acento/pontuação nas bordas também.
+  for (const v of ["EU QUERO", "eu quero", "eu quero!!", "  Eu Quero.  ", "PALEO", "paleo", "Paleo!", "PALEOLITICO", "paleolítico", "EUQUERO", "euquero"])
     assert.equal(keywordMatches(v, a), true, v);
-  for (const v of ["paleoliticos", "xpaleo", "paleozoico", "quero", "eu", "pale"])
+  // Frase com a palavra no meio NÃO dispara (falso gatilho de 28/12:
+  // frase conversacional contendo "eu quero" disparou o fluxo).
+  for (const v of ["Eu Quero o link", "eu quero testar isso", "quero o PALEO", "comenta PALEO aqui", "PALEO por favor", "oi, eu quero"])
+    assert.equal(keywordMatches(v, a), false, v);
+  // Palavra como parte de outra palavra não dispara.
+  for (const v of ["paleoliticos", "xpaleo", "paleozoico", "quero", "eu", "pale", "euqueroo"])
     assert.equal(keywordMatches(v, a), false, v);
   assert.equal(keywordMatches("INSTALEI", { keyword: "INSTALEI", match: "exact" }), true);
   assert.equal(keywordMatches("instalei ontem", { keyword: "INSTALEI", match: "exact" }), false);
   // Variantes de digitação aprovadas do PROMPT (caso real "Piompt" 22/12).
   const prompt = { keyword: "PROMPT", match: "contains" };
   for (const v of ["PROMPT", "Piompt", "promt", "PRONT!"]) assert.equal(keywordMatches(v, prompt), true, v);
-  assert.equal(keywordMatches("pronto", prompt), false);
+  for (const v of ["pronto", "manda o PROMPT", "PROMPT por favor", "prompts"])
+    assert.equal(keywordMatches(v, prompt), false, v);
+  // Demais automações ativas: isolada dispara, no meio da frase não.
+  for (const kw of ["INSTALEI", "ALMA", "AUTOMAÇÃO"]) {
+    assert.equal(keywordMatches(kw.toLowerCase() + "!", { keyword: kw }), true, kw);
+    assert.equal(keywordMatches(`quero ${kw.toLowerCase()} agora`, { keyword: kw }), false, kw);
+  }
   // Texto legado de produção neutralizado sem mudar promessa/link.
   const legacy = "Fala! 🦴 Tu comentaste EU QUERO, então aqui está o Paleolítico, de graça:";
   assert.equal(neutralizeKeywordMention(legacy, a), "Fala! 🦴 Aqui está o Paleolítico, de graça:");
   assert.equal(neutralizeKeywordMention(legacy, prompt), legacy);
+});
+
+test("frase conversacional com 'eu quero' no meio não dispara nem envia DM", async () => {
+  const { engine, instagram } = setup();
+  const r = await engine.processEvent({
+    id: "dm:falso-gatilho", origin: "dm", personId: "777", username: "conhecido",
+    text: "eu quero testar isso depois",
+  });
+  assert.equal(r.action, "no_match");
+  assert.equal(instagram.sentLog.length, 0);
 });
 
 test("parser: comentário, story reply, DM, postback e eco ignorado", () => {
